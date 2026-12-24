@@ -713,7 +713,7 @@ def protocol_selftest(timeout=40.0):
             if errs:
                 res["err"] = f"{name}: " + "; ".join(errs)
                 return res
-            if t.get("inputSchema") != expect[name]["inputSchema"]:
+            if _strip_titles(t.get("inputSchema")) != expect[name]["inputSchema"]:
                 res["err"] = f"{name}: schema differs from mcp_contract.json"
                 return res
         res["ok"] = True

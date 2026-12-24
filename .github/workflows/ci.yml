@@ -11,7 +11,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: install
-        run: pip install -e . pytest
+        run: pip install -e . pytest mss
       - name: grounding evidence
         run: |
           python3 tools/score.py predictions_v7.json

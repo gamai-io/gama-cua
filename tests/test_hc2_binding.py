@@ -82,6 +82,9 @@ def test_v1_size_exposes_scale_and_coord_space(daemon):
 
 def test_stale_observation_refuses_click_before_acting(daemon):
     port, tok = daemon
+    shot = _v1(port, "shot_meta", tok)
+    if not shot.get("ok"):
+        pytest.skip("no screenshot backend in this environment (install mss/scrot/imagemagick)")
     bad = _v1(port, "@" + "0" * 64 + " tap 10 10", tok)
     assert bad["ok"] is False
     assert bad.get("why") == "stale_observation"

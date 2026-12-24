@@ -527,6 +527,15 @@ def _tool_fields(t):
     return t.name, (t.description or ""), schema
 
 
+def _strip_titles(obj):
+    """Deterministic schema across mcp SDK/Pydantic versions: drop auto-generated title keys."""
+    if isinstance(obj, dict):
+        return {k: _strip_titles(v) for k, v in obj.items() if k != "title"}
+    if isinstance(obj, list):
+        return [_strip_titles(x) for x in obj]
+    return obj
+
+
 def build_contract():
     """Toolovi + šeme + verzija, deterministički (iz istog koda koji server izlaže)."""
     app = build_server()
@@ -534,7 +543,7 @@ def build_contract():
     items = []
     for t in tools:
         name, desc, schema = _tool_fields(t)
-        item = {"name": name, "description": desc, "inputSchema": schema}
+        item = {"name": name, "description": desc, "inputSchema": _strip_titles(schema)}
         hints = TOOL_ANNOTATIONS.get(name)
         if hints:
             item["annotations"] = dict(hints)

@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "protocolVersion": "2025-06-18",
   "transport": "stdio",
-  "tools_sha256": "f096a920d95efeca52dc9283aecfe121c85ef1cd93ea0758912ad4ffff6f1165",
+  "tools_sha256": "4f539154552a8390067d0636f5b3ca0182e3bf66416a37ebdecd11b6e7a334e4",
   "tools": [
     {
       "name": "cua_observe",
@@ -14,11 +14,9 @@
         "properties": {
           "node": {
             "default": "local",
-            "title": "Node",
             "type": "string"
           }
         },
-        "title": "tool_cua_observeArguments",
         "type": "object"
       },
       "annotations": {
@@ -34,11 +32,9 @@
       "inputSchema": {
         "properties": {
           "node": {
-            "title": "Node",
             "type": "string"
           },
           "text": {
-            "title": "Text",
             "type": "string"
           }
         },
@@ -46,7 +42,6 @@
           "node",
           "text"
         ],
-        "title": "tool_cua_click_textArguments",
         "type": "object"
       },
       "annotations": {
@@ -62,15 +57,12 @@
       "inputSchema": {
         "properties": {
           "node": {
-            "title": "Node",
             "type": "string"
           },
           "element_id": {
-            "title": "Element Id",
             "type": "integer"
           },
           "shot_sha": {
-            "title": "Shot Sha",
             "type": "string"
           }
         },
@@ -79,7 +71,6 @@
           "element_id",
           "shot_sha"
         ],
-        "title": "tool_cua_click_idArguments",
         "type": "object"
       },
       "annotations": {
@@ -95,11 +86,9 @@
       "inputSchema": {
         "properties": {
           "node": {
-            "title": "Node",
             "type": "string"
           },
           "text": {
-            "title": "Text",
             "type": "string"
           }
         },
@@ -107,7 +96,6 @@
           "node",
           "text"
         ],
-        "title": "tool_cua_typeArguments",
         "type": "object"
       },
       "annotations": {
@@ -123,11 +111,9 @@
       "inputSchema": {
         "properties": {
           "node": {
-            "title": "Node",
             "type": "string"
           },
           "text": {
-            "title": "Text",
             "type": "string"
           }
         },
@@ -135,7 +121,6 @@
           "node",
           "text"
         ],
-        "title": "tool_cua_click_labelArguments",
         "type": "object"
       },
       "annotations": {
@@ -151,15 +136,12 @@
       "inputSchema": {
         "properties": {
           "node": {
-            "title": "Node",
             "type": "string"
           },
           "x": {
-            "title": "X",
             "type": "integer"
           },
           "y": {
-            "title": "Y",
             "type": "integer"
           }
         },
@@ -168,7 +150,6 @@
           "x",
           "y"
         ],
-        "title": "tool_cua_tapArguments",
         "type": "object"
       },
       "annotations": {
@@ -184,24 +165,20 @@
       "inputSchema": {
         "properties": {
           "node": {
-            "title": "Node",
             "type": "string"
           },
           "expect_text": {
             "default": "",
-            "title": "Expect Text",
             "type": "string"
           },
           "wait_s": {
             "default": 5,
-            "title": "Wait S",
             "type": "integer"
           }
         },
         "required": [
           "node"
         ],
-        "title": "tool_cua_verifyArguments",
         "type": "object"
       },
       "annotations": {
@@ -217,57 +194,47 @@
       "inputSchema": {
         "properties": {
           "node": {
-            "title": "Node",
             "type": "string"
           },
           "steps": {
             "items": {},
-            "title": "Steps",
             "type": "array"
           },
           "max_steps": {
             "default": 50,
-            "title": "Max Steps",
             "type": "integer"
           },
           "allow_apps": {
             "default": null,
             "items": {},
-            "title": "Allow Apps",
             "type": "array"
           },
           "deny_apps": {
             "default": null,
             "items": {},
-            "title": "Deny Apps",
             "type": "array"
           },
           "allow_verbs": {
             "default": null,
             "items": {},
-            "title": "Allow Verbs",
             "type": "array"
           },
           "deny_verbs": {
             "default": null,
             "items": {},
-            "title": "Deny Verbs",
             "type": "array"
           },
           "app": {
             "default": "",
-            "title": "App",
             "type": "string"
           },
           "review": {
             "default": false,
-            "title": "Review",
             "type": "boolean"
           },
           "approved": {
             "default": null,
             "items": {},
-            "title": "Approved",
             "type": "array"
           }
         },
@@ -275,7 +242,6 @@
           "node",
           "steps"
         ],
-        "title": "tool_cua_taskArguments",
         "type": "object"
       },
       "annotations": {
@@ -291,16 +257,13 @@
       "inputSchema": {
         "properties": {
           "node": {
-            "title": "Node",
             "type": "string"
           },
           "path": {
-            "title": "Path",
             "type": "string"
           },
           "action": {
             "default": "replay",
-            "title": "Action",
             "type": "string"
           }
         },
@@ -308,7 +271,6 @@
           "node",
           "path"
         ],
-        "title": "tool_cua_workflowArguments",
         "type": "object"
       },
       "annotations": {
@@ -325,11 +287,9 @@
         "properties": {
           "n": {
             "default": 5,
-            "title": "N",
             "type": "integer"
           }
         },
-        "title": "tool_cua_receipts_tailArguments",
         "type": "object"
       },
       "annotations": {
@@ -344,7 +304,6 @@
       "description": "Verify the local receipt hash chain offline (no daemon, no token).",
       "inputSchema": {
         "properties": {},
-        "title": "tool_cua_receipts_verifyArguments",
         "type": "object"
       },
       "annotations": {
@@ -361,17 +320,14 @@
         "properties": {
           "requirements": {
             "items": {},
-            "title": "Requirements",
             "type": "array"
           },
           "observations": {
             "items": {},
-            "title": "Observations",
             "type": "array"
           },
           "unresolved": {
             "default": 0,
-            "title": "Unresolved",
             "type": "integer"
           }
         },
@@ -379,7 +335,6 @@
           "requirements",
           "observations"
         ],
-        "title": "tool_cua_evidenceArguments",
         "type": "object"
       },
       "annotations": {

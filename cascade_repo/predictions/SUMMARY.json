@@ -1,0 +1,72 @@
+[
+  {
+    "file": "sspro_indeed-ui-32b.jsonl",
+    "desc": "Indeed-UI-32B, zoom 50%",
+    "n": 1581,
+    "correct": 1306,
+    "acc": 82.61,
+    "text": 90.48,
+    "icon": 69.87,
+    "parse_fail": 0
+  },
+  {
+    "file": "sspro_indeed-ui-8b.jsonl",
+    "desc": "Indeed-UI-8B, zoom 50%",
+    "n": 1581,
+    "correct": 1270,
+    "acc": 80.33,
+    "text": 89.15,
+    "icon": 66.06,
+    "parse_fail": 0
+  },
+  {
+    "file": "sspro_kv-ground-8b.jsonl",
+    "desc": "KV-Ground-8B, zoom 50%",
+    "n": 1581,
+    "correct": 1268,
+    "acc": 80.2,
+    "text": 89.25,
+    "icon": 65.56,
+    "parse_fail": 0
+  },
+  {
+    "file": "sspro_gui-owl-1-5-32b.jsonl",
+    "desc": "GUI-Owl-1.5-32B, zoom 50%",
+    "n": 1581,
+    "correct": 1282,
+    "acc": 81.09,
+    "text": 89.56,
+    "icon": 67.38,
+    "parse_fail": 1
+  },
+  {
+    "file": "sspro_qwen3-5-27b-stock.jsonl",
+    "desc": "Qwen3.5-27B stock, zoom 50%",
+    "n": 1581,
+    "correct": 1225,
+    "acc": 77.48,
+    "text": 86.49,
+    "icon": 62.91,
+    "parse_fail": 0
+  },
+  {
+    "file": "sspro_27b_nozoom.jsonl",
+    "desc": "our 27B LoRA, no zoom",
+    "n": 1581,
+    "correct": 1134,
+    "acc": 71.73,
+    "text": 83.01,
+    "icon": 53.48,
+    "parse_fail": 0
+  },
+  {
+    "file": "sspro_27b_zoom50.jsonl",
+    "desc": "our 27B LoRA, zoom 50%",
+    "n": 1581,
+    "correct": 1234,
+    "acc": 78.05,
+    "text": 87.1,
+    "icon": 63.41,
+    "parse_fail": 0
+  }
+]

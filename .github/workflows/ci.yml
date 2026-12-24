@@ -1,0 +1,30 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: install
+        run: pip install -e . pytest
+      - name: grounding evidence
+        run: |
+          python3 tools/score.py predictions_v7.json
+          python3 cascade_repo/verify_all.py
+          (cd cascade_repo && python3 run_cascade.py --selftest)
+      - name: pytest (with virtual display)
+        run: xvfb-run -a python3 -m pytest -q
+      - name: mcp selftest
+        run: |
+          python3 gamacua_mcp.py --selftest
+          python3 gamacua_mcp.py --version
+      - name: hc2 selfcheck and conformance
+        run: |
+          python3 hc2_selfcheck.py --json
+          printf 'ci-token' > /tmp/hc2token
+          xvfb-run -a bash -c 'HC2_TOKEN_FILE=/tmp/hc2token python3 hc2d.py --port 7199 --bind 127.0.0.1 & sleep 2; python3 conformance.py --host 127.0.0.1 --port 7199 --token /tmp/hc2token' 

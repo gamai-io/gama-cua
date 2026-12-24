@@ -1,0 +1,562 @@
+[
+{
+"id": "contabo-00",
+"ui_type": "unknown",
+"application": "chatgpt 40 latest",
+"x": 920.0,
+"y": 768.0,
+"bbox": [
+814,
+697,
+1025,
+794
+],
+"correct": true
+},
+{
+"id": "contabo-01",
+"ui_type": "unknown",
+"application": "claude fable 5 2",
+"x": 1248.0,
+"y": 720.0,
+"bbox": [
+1147,
+649,
+1348,
+745
+],
+"correct": true
+},
+{
+"id": "contabo-02",
+"ui_type": "unknown",
+"application": "delete chat history",
+"x": 141.0,
+"y": 959.0,
+"bbox": [
+-7,
+886,
+292,
+995
+],
+"correct": true
+},
+{
+"id": "contabo-03",
+"ui_type": "unknown",
+"application": "Upcoming releases",
+"x": 131.0,
+"y": 21.0,
+"bbox": [
+25,
+-35,
+189,
+39
+],
+"correct": true
+},
+{
+"id": "contabo-04",
+"ui_type": "unknown",
+"application": "Meta",
+"x": 131.0,
+"y": 21.0,
+"bbox": [
+163,
+-33,
+233,
+37
+],
+"correct": false
+},
+{
+"id": "contabo-05",
+"ui_type": "unknown",
+"application": "Al Text Generator",
+"x": 366.0,
+"y": 21.0,
+"bbox": [
+263,
+-35,
+417,
+37
+],
+"correct": true
+},
+{
+"id": "contabo-06",
+"ui_type": "unknown",
+"application": "deepai org/chatltext-generator",
+"x": 301.0,
+"y": 64.0,
+"bbox": [
+175,
+7,
+435,
+81
+],
+"correct": true
+},
+{
+"id": "contabo-07",
+"ui_type": "unknown",
+"application": "Install",
+"x": 1203.0,
+"y": 62.0,
+"bbox": [
+1177,
+7,
+1257,
+79
+],
+"correct": true
+},
+{
+"id": "contabo-08",
+"ui_type": "unknown",
+"application": "Unlock your passkeys",
+"x": 1451.0,
+"y": 62.0,
+"bbox": [
+1371,
+7,
+1563,
+81
+],
+"correct": true
+},
+{
+"id": "contabo-09",
+"ui_type": "unknown",
+"application": "YouTube",
+"x": 96.0,
+"y": 99.0,
+"bbox": [
+61,
+45,
+153,
+115
+],
+"correct": true
+},
+{
+"id": "contabo-10",
+"ui_type": "unknown",
+"application": "Google Tr",
+"x": 192.0,
+"y": 99.0,
+"bbox": [
+153,
+45,
+253,
+117
+],
+"correct": true
+},
+{
+"id": "contabo-11",
+"ui_type": "unknown",
+"application": "Torrentz",
+"x": 350.0,
+"y": 99.0,
+"bbox": [
+317,
+45,
+407,
+115
+],
+"correct": true
+},
+{
+"id": "contabo-12",
+"ui_type": "unknown",
+"application": "BH Telecom",
+"x": 454.0,
+"y": 99.0,
+"bbox": [
+407,
+45,
+523,
+115
+],
+"correct": true
+},
+{
+"id": "contabo-13",
+"ui_type": "unknown",
+"application": "Hotmail",
+"x": 555.0,
+"y": 99.0,
+"bbox": [
+521,
+45,
+613,
+115
+],
+"correct": true
+},
+{
+"id": "contabo-14",
+"ui_type": "unknown",
+"application": "Last.fm",
+"x": 643.0,
+"y": 99.0,
+"bbox": [
+611,
+43,
+699,
+115
+],
+"correct": true
+},
+{
+"id": "contabo-15",
+"ui_type": "unknown",
+"application": "Metal",
+"x": 750.0,
+"y": 100.0,
+"bbox": [
+703,
+45,
+773,
+115
+],
+"correct": true
+},
+{
+"id": "contabo-16",
+"ui_type": "unknown",
+"application": "Storm",
+"x": 750.0,
+"y": 100.0,
+"bbox": [
+743,
+45,
+819,
+115
+],
+"correct": true
+},
+{
+"id": "contabo-17",
+"ui_type": "unknown",
+"application": "Metallum",
+"x": 859.0,
+"y": 99.0,
+"bbox": [
+819,
+43,
+919,
+115
+],
+"correct": true
+},
+{
+"id": "contabo-18",
+"ui_type": "unknown",
+"application": "Youjizz",
+"x": 949.0,
+"y": 99.0,
+"bbox": [
+919,
+45,
+1003,
+117
+],
+"correct": true
+},
+{
+"id": "contabo-19",
+"ui_type": "unknown",
+"application": "Brazzers",
+"x": 1037.0,
+"y": 99.0,
+"bbox": [
+1001,
+45,
+1097,
+115
+],
+"correct": true
+},
+{
+"id": "contabo-20",
+"ui_type": "unknown",
+"application": "LiveScore",
+"x": 1136.0,
+"y": 99.0,
+"bbox": [
+1095,
+45,
+1197,
+115
+],
+"correct": true
+},
+{
+"id": "contabo-21",
+"ui_type": "unknown",
+"application": "{IMDb)",
+"x": 1227.0,
+"y": 99.0,
+"bbox": [
+1197,
+45,
+1279,
+115
+],
+"correct": true
+},
+{
+"id": "contabo-22",
+"ui_type": "unknown",
+"application": "Restore pages?",
+"x": 1530.0,
+"y": 186.0,
+"bbox": [
+1272,
+51,
+1442,
+135
+],
+"correct": false
+},
+{
+"id": "contabo-23",
+"ui_type": "unknown",
+"application": "For regular browsing",
+"x": 787.0,
+"y": 149.0,
+"bbox": [
+709,
+92,
+893,
+169
+],
+"correct": true
+},
+{
+"id": "contabo-24",
+"ui_type": "unknown",
+"application": "Cancel",
+"x": 1435.0,
+"y": 186.0,
+"bbox": [
+1395,
+133,
+1483,
+203
+],
+"correct": true
+},
+{
+"id": "contabo-25",
+"ui_type": "unknown",
+"application": "Restore",
+"x": 1530.0,
+"y": 186.0,
+"bbox": [
+1485,
+133,
+1577,
+205
+],
+"correct": true
+},
+{
+"id": "contabo-26",
+"ui_type": "unknown",
+"application": "Chat",
+"x": 107.0,
+"y": 200.0,
+"bbox": [
+69,
+143,
+143,
+217
+],
+"correct": true
+},
+{
+"id": "contabo-27",
+"ui_type": "unknown",
+"application": "Image Generator",
+"x": 221.0,
+"y": 200.0,
+"bbox": [
+138,
+143,
+303,
+220
+],
+"correct": true
+},
+{
+"id": "contabo-28",
+"ui_type": "unknown",
+"application": "Video",
+"x": 339.0,
+"y": 200.0,
+"bbox": [
+299,
+145,
+381,
+217
+],
+"correct": true
+},
+{
+"id": "contabo-29",
+"ui_type": "unknown",
+"application": "Music",
+"x": 416.0,
+"y": 200.0,
+"bbox": [
+377,
+145,
+459,
+217
+],
+"correct": true
+},
+{
+"id": "contabo-30",
+"ui_type": "unknown",
+"application": "Voice Chat",
+"x": 512.0,
+"y": 200.0,
+"bbox": [
+453,
+143,
+573,
+217
+],
+"correct": true
+},
+{
+"id": "contabo-31",
+"ui_type": "unknown",
+"application": "Photo Editor",
+"x": 630.0,
+"y": 200.0,
+"bbox": [
+567,
+143,
+697,
+217
+],
+"correct": true
+},
+{
+"id": "contabo-32",
+"ui_type": "unknown",
+"application": "Code",
+"x": 730.0,
+"y": 200.0,
+"bbox": [
+693,
+145,
+769,
+217
+],
+"correct": true
+},
+{
+"id": "contabo-33",
+"ui_type": "unknown",
+"application": "New Chat",
+"x": 118.0,
+"y": 251.0,
+"bbox": [
+79,
+195,
+183,
+267
+],
+"correct": true
+},
+{
+"id": "contabo-34",
+"ui_type": "unknown",
+"application": "<redacted>",
+"x": 1370.0,
+"y": 269.0,
+"bbox": [
+1219,
+211,
+1351,
+285
+],
+"correct": false
+},
+{
+"id": "contabo-35",
+"ui_type": "unknown",
+"application": "Search chats ..",
+"x": 134.0,
+"y": 297.0,
+"bbox": [
+15,
+241,
+143,
+313
+],
+"correct": true
+},
+{
+"id": "contabo-36",
+"ui_type": "unknown",
+"application": "<redacted-email>",
+"x": 1339.0,
+"y": 290.0,
+"bbox": [
+1219,
+234,
+1456,
+308
+],
+"correct": true
+},
+{
+"id": "contabo-37",
+"ui_type": "unknown",
+"application": "<redacted-name>",
+"x": 1371.0,
+"y": 335.0,
+"bbox": [
+1283,
+279,
+1461,
+353
+],
+"correct": true
+},
+{
+"id": "contabo-38",
+"ui_type": "unknown",
+"application": "Today",
+"x": 40.0,
+"y": 344.0,
+"bbox": [
+5,
+291,
+81,
+361
+],
+"correct": true
+},
+{
+"id": "contabo-39",
+"ui_type": "unknown",
+"application": "New Chat",
+"x": 118.0,
+"y": 251.0,
+"bbox": [
+13,
+323,
+121,
+395
+],
+"correct": false
+}
+]

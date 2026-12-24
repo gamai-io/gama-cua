@@ -1,0 +1,393 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "contract": "gamacua/1.0.0",
+  "name": "io.github.gamai-io/gamacua",
+  "version": "1.0.0",
+  "protocolVersion": "2025-06-18",
+  "transport": "stdio",
+  "tools_sha256": "f096a920d95efeca52dc9283aecfe121c85ef1cd93ea0758912ad4ffff6f1165",
+  "tools": [
+    {
+      "name": "cua_observe",
+      "description": "Read screen state: screenshot sha, size, OCR text, window titles.",
+      "inputSchema": {
+        "properties": {
+          "node": {
+            "default": "local",
+            "title": "Node",
+            "type": "string"
+          }
+        },
+        "title": "tool_cua_observeArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "cua_click_text",
+      "description": "Click a visible label and return a signed receipt proving whether the screen changed.",
+      "inputSchema": {
+        "properties": {
+          "node": {
+            "title": "Node",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "node",
+          "text"
+        ],
+        "title": "tool_cua_click_textArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "cua_click_id",
+      "description": "Click a set-of-marks element id from a specific screenshot sha (refuses if stale).",
+      "inputSchema": {
+        "properties": {
+          "node": {
+            "title": "Node",
+            "type": "string"
+          },
+          "element_id": {
+            "title": "Element Id",
+            "type": "integer"
+          },
+          "shot_sha": {
+            "title": "Shot Sha",
+            "type": "string"
+          }
+        },
+        "required": [
+          "node",
+          "element_id",
+          "shot_sha"
+        ],
+        "title": "tool_cua_click_idArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "cua_type",
+      "description": "Type into the focused field and receipt it.",
+      "inputSchema": {
+        "properties": {
+          "node": {
+            "title": "Node",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "node",
+          "text"
+        ],
+        "title": "tool_cua_typeArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "cua_click_label",
+      "description": "Click a visible label found with Windows OCR (DPI-scaled) and write a receipt.\n\n    This changes the screen and appends to the receipt log: it is not a read. Use cua_observe\n    first when you only need to see the screen.\n    ",
+      "inputSchema": {
+        "properties": {
+          "node": {
+            "title": "Node",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "node",
+          "text"
+        ],
+        "title": "tool_cua_click_labelArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "cua_tap",
+      "description": "Click at screenshot coordinates; DPI scaling is applied automatically.",
+      "inputSchema": {
+        "properties": {
+          "node": {
+            "title": "Node",
+            "type": "string"
+          },
+          "x": {
+            "title": "X",
+            "type": "integer"
+          },
+          "y": {
+            "title": "Y",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "node",
+          "x",
+          "y"
+        ],
+        "title": "tool_cua_tapArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "cua_verify",
+      "description": "Wait for text/idle and report whether the expected state appeared.",
+      "inputSchema": {
+        "properties": {
+          "node": {
+            "title": "Node",
+            "type": "string"
+          },
+          "expect_text": {
+            "default": "",
+            "title": "Expect Text",
+            "type": "string"
+          },
+          "wait_s": {
+            "default": 5,
+            "title": "Wait S",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "node"
+        ],
+        "title": "tool_cua_verifyArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "cua_task",
+      "description": "Run a list of steps as one auditable task: one receipt per executed step.\n\n    Steps are explicit (this tool does not invent a plan):\n      {\"verb\": \"type\", \"text\": \"4471\"}\n      {\"verb\": \"key\", \"combo\": \"Return\"}\n      {\"verb\": \"tap\", \"x\": 640, \"y\": 400}\n      {\"verb\": \"click_text\", \"text\": \"Upiši\", \"risk\": \"high\"}\n      {\"verb\": \"wait\", \"seconds\": 1}\n\n    Stop rules, returned in `stopped`: `unverified_effect` (typing left no visible trace,\n    or a high-risk click was not confirmed by the screen), `max_steps`, `act_refused`.\n    Every executed step gets a receipt; the chain is verified before returning.\n\n    Permissions are fail-closed: `deny_verbs` defaults to shell/run, and `allow_apps` (if given)\n    limits the task to those processes. A denied step stops the task before any input.\n\n    With `review=true` the task stops before the first step that would change the screen and\n    returns `stopped.proposal` plus the step index. Call it again with `approved=[<index>]`\n    (or the full list) to execute that step. Nothing is sent without that approval.\n    ",
+      "inputSchema": {
+        "properties": {
+          "node": {
+            "title": "Node",
+            "type": "string"
+          },
+          "steps": {
+            "items": {},
+            "title": "Steps",
+            "type": "array"
+          },
+          "max_steps": {
+            "default": 50,
+            "title": "Max Steps",
+            "type": "integer"
+          },
+          "allow_apps": {
+            "default": null,
+            "items": {},
+            "title": "Allow Apps",
+            "type": "array"
+          },
+          "deny_apps": {
+            "default": null,
+            "items": {},
+            "title": "Deny Apps",
+            "type": "array"
+          },
+          "allow_verbs": {
+            "default": null,
+            "items": {},
+            "title": "Allow Verbs",
+            "type": "array"
+          },
+          "deny_verbs": {
+            "default": null,
+            "items": {},
+            "title": "Deny Verbs",
+            "type": "array"
+          },
+          "app": {
+            "default": "",
+            "title": "App",
+            "type": "string"
+          },
+          "review": {
+            "default": false,
+            "title": "Review",
+            "type": "boolean"
+          },
+          "approved": {
+            "default": null,
+            "items": {},
+            "title": "Approved",
+            "type": "array"
+          }
+        },
+        "required": [
+          "node",
+          "steps"
+        ],
+        "title": "tool_cua_taskArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "cua_workflow",
+      "description": "Save-independent workflow helper: show a saved workflow or replay it and compare effects.\n\n    A workflow file carries the steps and the expected effect of each step, with a hash over both.\n    `action=\"show\"` returns the steps and expectations; `action=\"replay\"` reruns them and returns\n    `ok=false` with a `diverged` list when any step's effect differs. Nothing is sent on \"show\".\n    ",
+      "inputSchema": {
+        "properties": {
+          "node": {
+            "title": "Node",
+            "type": "string"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "action": {
+            "default": "replay",
+            "title": "Action",
+            "type": "string"
+          }
+        },
+        "required": [
+          "node",
+          "path"
+        ],
+        "title": "tool_cua_workflowArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "cua_receipts_tail",
+      "description": "Last receipts (hash-chained) for audit.",
+      "inputSchema": {
+        "properties": {
+          "n": {
+            "default": 5,
+            "title": "N",
+            "type": "integer"
+          }
+        },
+        "title": "tool_cua_receipts_tailArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "cua_receipts_verify",
+      "description": "Verify the local receipt hash chain offline (no daemon, no token).",
+      "inputSchema": {
+        "properties": {},
+        "title": "tool_cua_receipts_verifyArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "cua_evidence",
+      "description": "Offline evidence gate: a task is complete only when every requirement cites a recorded observation.\n\n    `requirements`: [{\"id\": \"r1\", \"description\": \"...\", \"cites\": [\"obs1\"]}]\n    `observations`: [{\"id\": \"obs1\", \"sha\": \"<hex>\", \"kind\": \"screenshot|ocr|uia|command\"}]\n    `unresolved`: number of actions whose outcome is uncertain (timeouts, interrupted in-flight calls).\n    Returns {ok, complete, missing, invalid_citations, unresolved, observations, requirements, ledger_sha256}.\n    Pure function: no daemon, no token, no network.\n    ",
+      "inputSchema": {
+        "properties": {
+          "requirements": {
+            "items": {},
+            "title": "Requirements",
+            "type": "array"
+          },
+          "observations": {
+            "items": {},
+            "title": "Observations",
+            "type": "array"
+          },
+          "unresolved": {
+            "default": 0,
+            "title": "Unresolved",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "requirements",
+          "observations"
+        ],
+        "title": "tool_cua_evidenceArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

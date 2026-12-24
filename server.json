@@ -1,0 +1,46 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gamai-io/gamacua",
+  "title": "gama-cua",
+  "description": "GAMA-CUA: verified desktop actions with a hash-chained receipt for every click (MCP over an HC/2 daemon).",
+  "repository": {
+    "url": "https://github.com/gamai-io/gama-cua",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "gama-cua",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "GAMA_HC_TOKEN",
+          "description": "Bearer token for the HC daemon (required for daemon actions; not needed for --selftest/read-only contract checks).",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "GAMACUA_ALLOW_ACTIONS",
+          "description": "Set to 1 to allow click/type actions. Read-only when unset.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string",
+          "default": "0"
+        },
+        {
+          "name": "GAMACUA_FLEET",
+          "description": "Fleet bridge URL used to reach the target node.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string",
+          "default": "http://127.0.0.1:7200/fleet"
+        }
+      ]
+    }
+  ]
+}

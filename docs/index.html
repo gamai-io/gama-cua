@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gama-cua — one protocol for Human Compute, verified desktop actions and GUI grounding</title>
+<meta name="description" content="gama-cua: HC/2 desktop daemon, MCP server with hash-chained receipts, NOCA-inspired controls, and the ScreenSpot-Pro 85.71% grounding evidence in one repo.">
+<style>
+  :root { --bg:#0d1117; --fg:#e6edf3; --mut:#9da7b3; --card:#161b22; --line:#30363d; --acc:#58a6ff; --ok:#3fb950; --warn:#d29922; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--fg); }
+  header { padding:56px 20px 30px; border-bottom:1px solid var(--line); background:radial-gradient(900px 300px at 20% 0%, #1b2a41 0%, var(--bg) 70%); }
+  .wrap { max-width:1080px; margin:0 auto; }
+  h1 { font-size:2.1rem; margin:0 0 8px; letter-spacing:-.02em; }
+  .sub { color:var(--mut); font-size:1.08rem; max-width:820px; }
+  nav a { color:var(--acc); text-decoration:none; margin-right:16px; font-size:.95rem; }
+  nav { margin-top:16px; }
+  section { padding:34px 20px; border-bottom:1px solid var(--line); }
+  h2 { font-size:1.35rem; margin:0 0 14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  .card h3 { margin:0 0 6px; font-size:1rem; color:var(--acc); }
+  .card p { margin:0; color:var(--mut); font-size:.93rem; }
+  code, pre { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  pre { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px; overflow:auto; font-size:.86rem; }
+  table { border-collapse:collapse; width:100%; font-size:.92rem; }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--card); }
+  .ok { color:var(--ok); font-weight:600; }
+  .warn { color:var(--warn); }
+  .big { font-size:2rem; font-weight:700; color:var(--ok); }
+  .mut { color:var(--mut); }
+  a { color:var(--acc); }
+  footer { padding:26px 20px; color:var(--mut); font-size:.88rem; }
+  svg { width:100%; height:auto; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>gama-cua</h1>
+  <p class="sub">One protocol, one repo: the HC/2 desktop daemon (hands), an MCP server with a
+  hash-chained receipt for every action (proof), NOCA-inspired safety controls, and the
+  ScreenSpot-Pro 85.71% GUI grounding evidence (eyes).</p>
+  <nav>
+    <a href="#controls">5 controls</a><a href="#protocol">Protocol</a><a href="#grounding">Grounding</a>
+    <a href="#quickstart">Quickstart</a><a href="#limits">Limits</a>
+    <a href="https://github.com/gamai-io/gama-cua">GitHub</a>
+  </nav>
+</div></header>
+
+<section><div class="wrap">
+  <div class="grid">
+    <div class="card"><h3>HC/2 daemon</h3><p><code>hc2d.py</code> — one JSON-lines daemon, Linux X11 + Windows Win32/UIA.
+    Token fail-closed, per-command timeout, screenshot before/after <code>changed</code> proof, daemon owns DPI scaling.</p></div>
+    <div class="card"><h3>MCP server (12 tools)</h3><p><code>gamacua_mcp.py</code> — stdio MCP, read-only by default,
+    guard policy (verbs/apps/loop), task runner with approvals and reconciliation, workflow replay with effect checks.</p></div>
+    <div class="card"><h3>GUI grounding evidence</h3><p>GAMA-Cascade: <span class="ok">1,355 / 1,581</span> ScreenSpot-Pro
+    items = <span class="ok">85.71%</span> element-hit (text 92.94%, icon 74.01%, 0 parse errors), with predictions and a 108-line stdlib scorer.</p></div>
+    <div class="card"><h3>Unified protocol</h3><p><code>PROTOCOL.md</code> (gama-cua/1) supersedes HC2_SPEC + DAEMON_CONTRACT:
+    wire messages, receipts, approvals, reconciliation, evidence gate, model profiles.</p></div>
+  </div>
+</div></section>
+
+<section id="protocol"><div class="wrap">
+  <h2>How a verified action flows</h2>
+  <svg viewBox="0 0 1000 190" role="img" aria-label="model proposes, protocol checks, daemon acts, receipt proves">
+    <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#58a6ff"/></marker></defs>
+    <g font-family="monospace" font-size="13" fill="#e6edf3" text-anchor="middle">
+      <rect x="14" y="55" width="150" height="70" rx="8" fill="#1f2937" stroke="#30363d"/><text x="89" y="85">planner / model</text><text x="89" y="105" fill="#9da7b3">proposes steps</text>
+      <rect x="212" y="40" width="176" height="100" rx="8" fill="#1f2937" stroke="#30363d"/><text x="300" y="70">gama-cua MCP</text><text x="300" y="90" fill="#9da7b3">guard · approvals</text><text x="300" y="110" fill="#9da7b3">journal · receipts</text>
+      <rect x="436" y="40" width="176" height="100" rx="8" fill="#1f2937" stroke="#30363d"/><text x="524" y="70">HC/2 daemon</text><text x="524" y="90" fill="#9da7b3">preflight sha · act</text><text x="524" y="110" fill="#9da7b3">after sha · DPI</text>
+      <rect x="660" y="40" width="150" height="100" rx="8" fill="#1f2937" stroke="#30363d"/><text x="735" y="70">target</text><text x="735" y="90" fill="#9da7b3">desktop / app</text><text x="735" y="110" fill="#9da7b3">screenshot</text>
+      <rect x="850" y="55" width="136" height="70" rx="8" fill="#1f2937" stroke="#30363d"/><text x="918" y="85">evidence gate</text><text x="918" y="105" fill="#9da7b3">done? citations</text>
+      <line x1="164" y1="90" x2="206" y2="90" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+      <line x1="388" y1="90" x2="430" y2="90" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+      <line x1="612" y1="90" x2="654" y2="90" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+      <line x1="810" y1="90" x2="846" y2="90" stroke="#58a6ff" stroke-width="2" marker-end="url(#a)"/>
+      <text x="500" y="172" fill="#9da7b3">@shot_sha binds action to the observation · timeout ⇒ reconcile, never replay · every action = one receipt</text>
+    </g>
+  </svg>
+</div></section>
+
+<section id="controls"><div class="wrap">
+  <h2>The five controls (NOCA-inspired, implemented and tested)</h2>
+  <table>
+    <tr><th>control</th><th>enforcement</th></tr>
+    <tr><td>1. Separation of authority</td><td>HC/2 daemon exits without a token; actions read-only unless <code>GAMACUA_ALLOW_ACTIONS=1</code>; guard denies shell/run by default, allow-lists fail closed.</td></tr>
+    <tr><td>2. Observation-bound actions</td><td><code>@shot_sha</code> prefix / <code>expect_sha</code> arg → daemon re-screenshots and refuses with <code>stale_observation</code>; nothing is sent.</td></tr>
+    <tr><td>3. Reconciliation, not replay</td><td>in-flight journal before dispatch; timeout → fresh screenshot → <code>reconcile_required</code> with <code>timeout_not_applied</code> / <code>timeout_uncertain</code>; no blind retry.</td></tr>
+    <tr><td>4. Exact-call approvals</td><td>review proposal carries <code>call_id</code> + <code>before_sha</code>; destructive step executes only with <code>approved=[call_id]</code> (or legacy index).</td></tr>
+    <tr><td>5. Evidence-gated completion</td><td><code>cua_evidence</code>: every requirement must cite a recorded observation with a valid digest; unresolved actions block completion.</td></tr>
+  </table>
+  <p class="mut">Model profiles (<code>gamacua_profiles.py</code>) record coordinate space (<code>image_px</code> vs <code>normalized_1000</code>),
+  parser/format, licence and evidence status; the daemon owns screenshot→physical DPI scaling.</p>
+</div></section>
+
+<section id="grounding"><div class="wrap">
+  <h2>Grounding evidence — reproducible in one command</h2>
+  <p><span class="big">85.71%</span> <span class="mut">(1,355 / 1,581) ScreenSpot-Pro element-hit · text 92.94% · icon 74.01% · 0 parse errors</span></p>
+  <pre>python3 tools/score.py predictions_v7.json   # → n=1581  element-hit 1355/1581 = 85.71%
+python3 cascade_repo/verify_all.py           # → SVE SE SLAZE
+python3 -m pytest -q                         # unit + protocol + claim-chain tests</pre>
+  <p class="mut">Not held-out (thresholds tuned on ScreenSpot-Pro, split-half min 84.83%). The cascade includes
+  KV-Ground-8B (CC-BY-NC-SA): non-commercial composition. Grounding predicts one point per screenshot — it is not an agent.
+  Real desktop sanity run: 36/40 (n=40, pseudo-ground-truth). No CUA+ benchmark is claimed.</p>
+</div></section>
+
+<section id="quickstart"><div class="wrap">
+  <h2>Quickstart</h2>
+  <pre>pip install -e .
+export GAMA_HC_TOKEN="$(cat ~/.gama_hc_token)"
+python3 hc2d.py --port 7100 --bind 127.0.0.1          # hands
+python3 hc2_selfcheck.py --json                       # 9/9 read-only checks
+python3 gamacua_mcp.py --selftest                     # 12 tools, contract hash
+
+# MCP host (Claude Desktop / Cursor / GAMA Harness):
+# {"mcpServers":{"gamacua":{"command":"gamacua","env":{"GAMACUA_ALLOW_ACTIONS":"0"}}}}</pre>
+  <p class="mut">GAMA Harness integration: <code>GAMA_EXTRA_MCP=1</code> + <code>mcp_add</code> — see
+  <code>docs/HARNESS.md</code>. Protocol: <code>PROTOCOL.md</code>. Migration: <code>MIGRATION.md</code>.</p>
+</div></section>
+
+<section id="limits"><div class="wrap">
+  <h2>Limits and licence</h2>
+  <p class="mut">The daemon acts with the target account's permissions; one interface does not restrict another (terminal vs browser vs clipboard).
+  <code>shell</code>/<code>run</code> must be denied on production targets. MIT for HC/MCP/protocol code; Apache-2.0 for the grounding
+  evidence bundle from <code>gamai-io/cua</code>; model weights keep their own licences (KV-Ground-8B CC-BY-NC-SA). See <code>LICENSES.md</code>.</p>
+</div></section>
+
+<footer><div class="wrap">gama-cua 1.0.0 · gama-cua/1 · MIT + Apache-2.0 · <a href="https://github.com/gamai-io/gama-cua">github.com/gamai-io/gama-cua</a></div></footer>
+</body>
+</html>

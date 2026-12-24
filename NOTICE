@@ -1,0 +1,20 @@
+gama-cua 1.0.0
+Copyright (c) 2026 GAMA TRADE d.o.o. (gamAI)
+
+This repository unifies three previously separate components:
+
+  * HC/2 daemon and protocol (originally github.com/gamai-io/hc2) — MIT
+  * gamacua MCP server, receipts and controls (originally github.com/gamai-io/gamacua) — MIT
+  * GUI grounding evidence bundle (originally github.com/gamai-io/cua, v1.2.0) — Apache-2.0
+
+License scoping:
+  * MIT (LICENSE): hc2d.py, conformance.py, hc2_selfcheck.py, gamacua_*.py, PROTOCOL.md,
+    docs/, examples and other original code/docs in this repo.
+  * Apache-2.0 (LICENSE-APACHE-2.0): the grounding evidence bundle copied from gamai-io/cua:
+    tools/, predictions/, predictions_v7.json, predictions_realscreen_40.json, cascade_repo/,
+    assets/, recorded/, RESULTS.md, CLAIMS.md, docs/MODELS.md, docs/RERUN.md, tests/test_claims.py.
+
+Model weights are NOT included. Third-party model licences (e.g. KV-Ground-8B CC-BY-NC-SA)
+apply to weights and to any composition that includes them; see docs/MODELS.md and CLAIMS.md.
+ScreenSpot-Pro annotations are not redistributed; only predictions and boxes needed for the
+point-in-box scorer are shipped.

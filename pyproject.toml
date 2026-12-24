@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gama-cua"
+version = "1.0.0"
+description = "GAMA-CUA: one protocol and one repo for Human Compute (HC/2 daemon), verified desktop actions (MCP server + receipts) and GUI grounding evidence (ScreenSpot-Pro 85.71%)"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+dependencies = ["mcp>=1.0,<3"]
+
+[project.scripts]
+gamacua = "gamacua_mcp:main"
+gama-cua = "gamacua_mcp:main"
+gama-cua-daemon = "hc2d:main"
+
+[tool.setuptools]
+py-modules = [
+  "gamacua_mcp", "gamacua_contracts", "gamacua_eval", "gamacua_guard", "gamacua_loop",
+  "gamacua_router", "gamacua_task", "gamacua_workflow", "gamacua_profiles", "gamacua_evidence",
+  "hc2d", "conformance", "hc2_selfcheck",
+]

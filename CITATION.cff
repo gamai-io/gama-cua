@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it as below."
+title: "gama-cua — HC/2 daemon, verified desktop actions over MCP, and ScreenSpot-Pro GUI grounding evidence"
+version: "1.0.0"
+date-released: 2026-12-24
+authors:
+  - family-names: "Šuster"
+    given-names: "Renato"
+    affiliation: "GAMA TRADE d.o.o., Bosnia and Herzegovina"
+license: ["MIT", "Apache-2.0"]
+repository-code: "https://github.com/gamai-io/gama-cua"
+url: "https://gamai.io"
+keywords:
+  - computer use
+  - GUI grounding
+  - MCP
+  - human compute
+  - receipts
+  - reproducibility
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24732631
+  - type: doi
+    value: 10.5281/zenodo.24899989

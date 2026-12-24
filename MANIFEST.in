@@ -1,0 +1,7 @@
+include README.md LICENSE LICENSE-APACHE-2.0 LICENSES.md NOTICE PROTOCOL.md CHANGELOG.md MIGRATION.md VERSION CITATION.cff
+include mcp_contract.json server.json HC2_SPEC.md HC2_QUICKSTART.md DAEMON_CONTRACT.md DAEMON_V5.md WINDOWS_TESTS.md
+include RESULTS.md CLAIMS.md predictions_v7.json predictions_realscreen_40.json
+recursive-include tests *.py
+recursive-include cascade_repo *.py *.md *.json
+recursive-include docs *.md *.html
+recursive-include tools *.py
